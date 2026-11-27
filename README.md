@@ -230,7 +230,7 @@ $0.10 per 1,000 jobs on the free plan, full description, company profile, filter
 ```bash
 curl -X POST "https://api.apify.com/v2/acts/pomlabs~indeed-jobs-scraper/run-sync-get-dataset-items?token=YOUR_APIFY_TOKEN" \
   -H "Content-Type: application/json" \
-  -d '{"keywords": ["python developer"], "location": "New York, NY", "maxItems": 50}'
+  -d '{"keywords": ["python developer"], "location": "New York, NY", "maxItemsPerKeyword": 50}'
 ```
 
 Python:
@@ -239,7 +239,7 @@ Python:
 from apify_client import ApifyClient
 
 client = ApifyClient("YOUR_APIFY_TOKEN")
-run = client.actor("pomlabs/indeed-jobs-scraper").call(run_input={"keywords": ["python developer"], "location": "New York, NY", "maxItems": 50})
+run = client.actor("pomlabs/indeed-jobs-scraper").call(run_input={"keywords": ["python developer"], "location": "New York, NY", "maxItemsPerKeyword": 50})
 for item in client.dataset(run["defaultDatasetId"]).iterate_items():
     print(item)
 ```
