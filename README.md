@@ -223,7 +223,7 @@ $0.10 per 1,000 jobs on the free plan, full description, company profile, filter
 
 **Remote jobs in a city come back empty?** Indeed ties few remote jobs to a city. When a remote or hybrid search in a location has none, the Actor searches the whole country and says so in `locationNote`.
 
-**Is it legal?** The Actor reads only public job listings that Indeed and Glassdoor show to anyone. You are responsible for how you use the data.
+**Is it legal?** Web scraping is legal if you are extracting publicly available data. The Actor reads only public job listings that Indeed and Glassdoor show to anyone. You are responsible for how you use the data.
 
 ## Call it by API
 
