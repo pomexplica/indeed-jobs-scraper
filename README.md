@@ -213,7 +213,7 @@ $0.10 per 1,000 jobs on the free plan, full description, company profile, filter
 
 **Can I sort by newest?** Use "Posted within" (last 24 hours, 3, 7 or 14 days). Indeed's own date sort is not strict, so we do not promise it.
 
-**Why does the search page mode bring 40 to 90 jobs, not hundreds?** Indeed shows only the first page of a search without login (later pages ask to sign in), so that mode reads the first page of several variants of your search (newest first, posted in the last 1/3/7/14 days, each job type). For hundreds of jobs, leave it off: every other field comes without it.
+**Why does the search page mode bring 40 to 90 jobs, not hundreds?** That mode reads Indeed's search pages for your search, in Indeed's own order, and completes them with variants of it (newest first, posted in the last 1/3/7/14 days, each job type). Search pages are read one by one, so it is slower and may return fewer jobs than the default mode. For hundreds of jobs, leave it off: every other field comes without it.
 
 **Can I get only staffing agencies' jobs?** No: Indeed has a filter for jobs posted by the employer itself (`postedBy: employer`), and none for agencies only.
 
@@ -225,12 +225,27 @@ $0.10 per 1,000 jobs on the free plan, full description, company profile, filter
 
 **Is it legal?** Web scraping is legal if you are extracting publicly available data. The Actor reads only public job listings that Indeed and Glassdoor show to anyone. You are responsible for how you use the data.
 
+## More Trawlyard Actors
+
+Other Actors from Trawlyard for the same kind of job:
+
+- [Google Maps Scraper](https://apify.com/pomlabs/google-maps-business-leads)
+- [LinkedIn Company Scraper (No Cookies)](https://apify.com/pomlabs/linkedin-company-scraper)
+- [LinkedIn Profile Scraper (No Cookies)](https://apify.com/pomlabs/linkedin-profile-scraper)
+- [Email Verifier](https://apify.com/pomlabs/email-verifier)
+- [YouTube Channel Scraper](https://apify.com/pomlabs/youtube-channel-email-scraper)
+<!-- /mais-robos -->
+
+## Support, feedback and requests
+
+Questions, bug reports, complaints, feature requests, or an idea for a new tool? Email us at **support@trawlyard.com**, in any language. We read our inbox every day and answer every message. Suggestions and feedback of every kind are welcome: tell us what you need and we will look into it.
+
 ## Call it by API
 
 ```bash
 curl -X POST "https://api.apify.com/v2/acts/pomlabs~indeed-jobs-scraper/run-sync-get-dataset-items?token=YOUR_APIFY_TOKEN" \
   -H "Content-Type: application/json" \
-  -d '{"keywords": ["python developer"], "location": "New York, NY", "maxItemsPerKeyword": 50}'
+  -d '{"keywords": ["python developer"], "startUrls": ["https://www.indeed.com/jobs?q=data+analyst&l=Chicago%2C+IL&fromage=7"], "location": "New York, NY"}'
 ```
 
 Python:
@@ -239,7 +254,7 @@ Python:
 from apify_client import ApifyClient
 
 client = ApifyClient("YOUR_APIFY_TOKEN")
-run = client.actor("pomlabs/indeed-jobs-scraper").call(run_input={"keywords": ["python developer"], "location": "New York, NY", "maxItemsPerKeyword": 50})
+run = client.actor("pomlabs/indeed-jobs-scraper").call(run_input={"keywords": ["python developer"], "startUrls": ["https://www.indeed.com/jobs?q=data+analyst&l=Chicago%2C+IL&fromage=7"], "location": "New York, NY"})
 for item in client.dataset(run["defaultDatasetId"]).iterate_items():
     print(item)
 ```
@@ -249,10 +264,6 @@ for item in client.dataset(run["defaultDatasetId"]).iterate_items():
 ```bash
 claude mcp add indeed-jobs-scraper "https://mcp.apify.com?tools=pomlabs/indeed-jobs-scraper" -t http
 ```
-
-## Support, feedback and requests
-
-Questions, bug reports, complaints, feature requests, or an idea for a new tool? Email us at **support@trawlyard.com**, in any language. We read our inbox every day and answer every message. Suggestions and feedback of every kind are welcome: tell us what you need and we will look into it.
 
 ## More Actors by Trawlyard
 
